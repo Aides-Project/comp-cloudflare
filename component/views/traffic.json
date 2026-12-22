@@ -17,6 +17,14 @@
   ],
   "actions": [
     {
+      "id": "weekly",
+      "operation": "traffic",
+      "name": "@l10n:operation.weekly",
+      "input": {
+        "days": 7
+      }
+    },
+    {
       "id": "day",
       "operation": "traffic",
       "name": "@l10n:operation.day",
@@ -247,63 +255,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stat",
-              "title": "@l10n:field.requests",
-              "source": "traffic",
-              "fields": [
-                "requests"
-              ],
-              "columns": {
-                "requests": {
-                  "label": "@l10n:field.requests"
-                }
-              }
-            },
-            {
-              "type": "stat",
-              "title": "@l10n:field.errors",
-              "source": "traffic",
-              "fields": [
-                "errors"
-              ],
-              "columns": {
-                "errors": {
-                  "label": "@l10n:field.errors"
-                }
-              }
-            },
-            {
-              "type": "stat",
-              "title": "@l10n:field.bytes",
-              "source": "traffic",
-              "fields": [
-                "bytes"
-              ],
-              "columns": {
-                "bytes": {
-                  "label": "@l10n:field.bytes"
-                }
-              }
-            },
-            {
-              "type": "stat",
-              "title": "@l10n:field.hitRate",
-              "source": "traffic",
-              "fields": [
-                "hitRate"
-              ],
-              "columns": {
-                "hitRate": {
-                  "label": "@l10n:field.hitRate"
-                }
-              }
-            }
-          ]
         }
       ]
     },
@@ -337,7 +288,8 @@
         "requests",
         "errors",
         "bytes",
-        "hitRate"
+        "hitRate",
+        "detail"
       ],
       "columns": {
         "date": {
@@ -354,12 +306,20 @@
         },
         "hitRate": {
           "label": "@l10n:field.hitRate"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
         }
       }
     },
     {
       "type": "row",
       "children": [
+        {
+          "type": "button",
+          "title": "@l10n:operation.weekly",
+          "action": "weekly"
+        },
         {
           "type": "button",
           "title": "@l10n:operation.day",
@@ -376,6 +336,108 @@
           "action": "eventsday"
         }
       ]
+    },
+    {
+      "type": "result",
+      "action": "weekly",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter",
+        "sampling",
+        "start",
+        "end",
+        "timezone",
+        "requests",
+        "errors",
+        "bytes",
+        "hitRate"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        },
+        "sampling": {
+          "label": "@l10n:field.sampling"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "timezone": {
+          "label": "@l10n:field.timezone"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        },
+        "bytes": {
+          "label": "@l10n:field.bytes"
+        },
+        "hitRate": {
+          "label": "@l10n:field.hitRate"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "weekly",
+      "itemsKey": "items",
+      "fields": [
+        "date",
+        "requests",
+        "errors",
+        "bytes",
+        "hitRate",
+        "detail"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        },
+        "bytes": {
+          "label": "@l10n:field.bytes"
+        },
+        "hitRate": {
+          "label": "@l10n:field.hitRate"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
     },
     {
       "type": "result",
@@ -455,7 +517,8 @@
         "requests",
         "errors",
         "bytes",
-        "hitRate"
+        "hitRate",
+        "detail"
       ],
       "columns": {
         "date": {
@@ -472,6 +535,9 @@
         },
         "hitRate": {
           "label": "@l10n:field.hitRate"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
         }
       }
     },

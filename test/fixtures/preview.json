@@ -1,0 +1,154 @@
+{
+  "traffic": {
+    "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source": "Cloudflare · traffic",
+    "status": "ok",
+    "start": "2026-12-15T00:00:00Z",
+    "end": "2026-12-22T00:00:00Z",
+    "timezone": "UTC",
+    "sampling": "Synthetic",
+    "asOf": "2026-12-22T00:00:00Z",
+    "items": [
+      {
+        "title": "2026-12-15",
+        "detail": "Synthetic sample",
+        "date": "2026-12-15",
+        "requests": 1000,
+        "errors": 3,
+        "hitRate": 75,
+        "bytes": 1024000
+      },
+      {
+        "title": "2026-12-16",
+        "detail": "Synthetic sample",
+        "date": "2026-12-16",
+        "requests": 1100,
+        "errors": 4,
+        "hitRate": 75,
+        "bytes": 1126400
+      },
+      {
+        "title": "2026-12-17",
+        "detail": "Synthetic sample",
+        "date": "2026-12-17",
+        "requests": 1200,
+        "errors": 5,
+        "hitRate": 75,
+        "bytes": 1228800
+      },
+      {
+        "title": "2026-12-18",
+        "detail": "Synthetic sample",
+        "date": "2026-12-18",
+        "requests": 1300,
+        "errors": 6,
+        "hitRate": 75,
+        "bytes": 1331200
+      },
+      {
+        "title": "2026-12-19",
+        "detail": "Synthetic sample",
+        "date": "2026-12-19",
+        "requests": 1400,
+        "errors": 7,
+        "hitRate": 75,
+        "bytes": 1433600
+      },
+      {
+        "title": "2026-12-20",
+        "detail": "Synthetic sample",
+        "date": "2026-12-20",
+        "requests": 1500,
+        "errors": 8,
+        "hitRate": 75,
+        "bytes": 1536000
+      },
+      {
+        "title": "2026-12-21",
+        "detail": "Synthetic sample",
+        "date": "2026-12-21",
+        "requests": 1600,
+        "errors": 9,
+        "hitRate": 75,
+        "bytes": 1638400
+      }
+    ],
+    "requests": 9100,
+    "bytes": 9318400,
+    "errors": 42,
+    "hitRate": 75
+  },
+  "status": {
+    "status": "connected"
+  },
+  "zone": {
+    "status": "ok",
+    "source": "Cloudflare · zone",
+    "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "asOf": "2026-12-22T00:00:00Z",
+    "items": [
+      {
+        "title": "Sample",
+        "detail": "Example",
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "name": "example.org",
+        "status": "active",
+        "nameservers": "a.example.org, b.example.org"
+      }
+    ]
+  },
+  "certificates": {
+    "status": "ok",
+    "source": "Cloudflare · certificates",
+    "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "asOf": "2026-12-22T00:00:00Z",
+    "items": [
+      {
+        "title": "Sample",
+        "detail": "Example",
+        "id": "sample",
+        "status": "active"
+      }
+    ]
+  },
+  "dns": {
+    "status": "ok",
+    "source": "Cloudflare · dns",
+    "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "asOf": "2026-12-22T00:00:00Z",
+    "items": [
+      {
+        "title": "Sample",
+        "detail": "Example",
+        "id": "cccccccccccccccccccccccccccccccc",
+        "name": "www.example.org",
+        "type": "A",
+        "content": "192.0.2.1",
+        "ttl": 1,
+        "proxied": false,
+        "version": "first"
+      }
+    ]
+  },
+  "workerstats": {
+    "status": "ok",
+    "source": "Cloudflare · workerstats",
+    "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+    "asOf": "2026-12-22T00:00:00Z",
+    "items": [
+      {
+        "title": "Sample",
+        "detail": "Example",
+        "date": "2026-12-15",
+        "requests": 100,
+        "errors": 0
+      }
+    ],
+    "start": "2026-12-15T00:00:00Z",
+    "end": "2026-12-22T00:00:00Z",
+    "timezone": "UTC",
+    "sampling": "Synthetic",
+    "requests": 100,
+    "errors": 0
+  }
+}

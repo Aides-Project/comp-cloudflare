@@ -1,0 +1,255 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.activity.name",
+  "accessibility": "@l10n:widget.activity.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "workerstats",
+      "operation": "workerstats",
+      "name": "@l10n:operation.workerstats",
+      "input": {
+        "days": 1
+      }
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:field.requests",
+          "source": "workerstats",
+          "fields": [
+            "requests"
+          ],
+          "columns": {
+            "requests": {
+              "label": "@l10n:field.requests"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:field.errors",
+          "source": "workerstats",
+          "fields": [
+            "errors"
+          ],
+          "columns": {
+            "errors": {
+              "label": "@l10n:field.errors"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.status",
+          "source": "workerstats",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.source",
+          "source": "workerstats",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.resource"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.resource",
+          "source": "workerstats",
+          "fields": [
+            "resource"
+          ],
+          "columns": {
+            "resource": {
+              "label": "@l10n:field.resource"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.asOf",
+          "source": "workerstats",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.sampling"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.sampling",
+          "source": "workerstats",
+          "fields": [
+            "sampling"
+          ],
+          "columns": {
+            "sampling": {
+              "label": "@l10n:field.sampling"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.start"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.start",
+          "source": "workerstats",
+          "fields": [
+            "start"
+          ],
+          "columns": {
+            "start": {
+              "label": "@l10n:field.start"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.end"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.end",
+          "source": "workerstats",
+          "fields": [
+            "end"
+          ],
+          "columns": {
+            "end": {
+              "label": "@l10n:field.end"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.timezone"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.timezone",
+          "source": "workerstats",
+          "fields": [
+            "timezone"
+          ],
+          "columns": {
+            "timezone": {
+              "label": "@l10n:field.timezone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retryAfter"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.retryAfter",
+          "source": "workerstats",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:widget.gaps"
+    }
+  ],
+  "target": "workerstats"
+}

@@ -4,7 +4,7 @@
   "name": "Cloudflare",
   "version": "1.0.0",
   "minAidesVersion": "0.8.0",
-  "description": "Review Cloudflare zones, DNS, traffic, security events, Workers, Pages and R2.",
+  "description": "Inspect Cloudflare services and review DNS changes and URL cache purges.",
   "license": "MIT",
   "keywords": [
     "Cloudflare",
@@ -98,6 +98,66 @@
       "id": "cache",
       "name": "Clear cached URLs",
       "entry": "views/cache.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "volume",
+      "name": "Traffic · 24 hours",
+      "entry": "widgets/volume.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "hits",
+      "name": "Cache hits · 24 hours",
+      "entry": "widgets/hits.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "activity",
+      "name": "Worker · 24 hours",
+      "entry": "widgets/activity.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "domain",
+      "name": "Zone status",
+      "entry": "widgets/domain.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "tls",
+      "name": "Certificate status",
+      "entry": "widgets/tls.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "inspect",
+      "name": "Inspect Cloudflare",
+      "aliases": [
+        "七天流量报告",
+        "查看请求和错误",
+        "修改 DNS 记录",
+        "清除指定 URL 缓存",
+        "域名状态",
+        "查看证书状态"
+      ],
+      "entry": "skills/inspect/SKILL.md",
       "requires": [
         "connector:cloudflare"
       ]

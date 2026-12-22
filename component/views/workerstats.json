@@ -17,6 +17,14 @@
   ],
   "actions": [
     {
+      "id": "weekly",
+      "operation": "workerstats",
+      "name": "@l10n:operation.weekly",
+      "input": {
+        "days": 7
+      }
+    },
+    {
       "id": "day",
       "operation": "workerstats",
       "name": "@l10n:operation.day",
@@ -231,37 +239,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stat",
-              "title": "@l10n:field.requests",
-              "source": "workerstats",
-              "fields": [
-                "requests"
-              ],
-              "columns": {
-                "requests": {
-                  "label": "@l10n:field.requests"
-                }
-              }
-            },
-            {
-              "type": "stat",
-              "title": "@l10n:field.errors",
-              "source": "workerstats",
-              "fields": [
-                "errors"
-              ],
-              "columns": {
-                "errors": {
-                  "label": "@l10n:field.errors"
-                }
-              }
-            }
-          ]
         }
       ]
     },
@@ -293,7 +270,8 @@
       "fields": [
         "date",
         "requests",
-        "errors"
+        "errors",
+        "detail"
       ],
       "columns": {
         "date": {
@@ -304,6 +282,9 @@
         },
         "errors": {
           "label": "@l10n:field.errors"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
         }
       }
     },
@@ -312,10 +293,101 @@
       "children": [
         {
           "type": "button",
+          "title": "@l10n:operation.weekly",
+          "action": "weekly"
+        },
+        {
+          "type": "button",
           "title": "@l10n:operation.day",
           "action": "day"
         }
       ]
+    },
+    {
+      "type": "result",
+      "action": "weekly",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter",
+        "sampling",
+        "start",
+        "end",
+        "timezone",
+        "requests",
+        "errors"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        },
+        "sampling": {
+          "label": "@l10n:field.sampling"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "timezone": {
+          "label": "@l10n:field.timezone"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "weekly",
+      "itemsKey": "items",
+      "fields": [
+        "date",
+        "requests",
+        "errors",
+        "detail"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
     },
     {
       "type": "result",
@@ -385,7 +457,8 @@
       "fields": [
         "date",
         "requests",
-        "errors"
+        "errors",
+        "detail"
       ],
       "columns": {
         "date": {
@@ -396,6 +469,9 @@
         },
         "errors": {
           "label": "@l10n:field.errors"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
         }
       }
     }

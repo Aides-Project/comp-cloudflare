@@ -59,3 +59,15 @@ Grant zone.read plus dns.read and dns.write for DNS changes, or zone.read plus c
 - Approve one operation at a time. Aides checks the bound account, zone and prior record before submission and verifies the result. Provider changes between checks can still race. Stop on conflict, reload and compare records. If the receipt is uncertain, check DNS and provider history without repeating the write.
 - Open Clear cached URLs. Check the zone. Enter up to ten exact HTTPS URLs and choose the button beneath the last intended URL. Review the count and complete URL list. Do not enter wildcard targets or sensitive query values. Accepted means Cloudflare acknowledged the request. Check cache behavior separately. Do not repeat uncertain purges.
 - Deployment, broad purges, account changes and protection edits are outside this component.
+
+## Chat and widgets
+
+Ask “How many requests and errors did this zone have over the last seven days?” or “这个域名过去七天有多少次请求和错误？” Choose the relevant binding before reading. Use Inspect Cloudflare to check the reporting window, missing periods and source before sharing a report. The equivalent UI action is Refresh 7-day totals. For changes ask to review a single record. Avoid sharing sensitive values in Chat.
+
+The two zone analytics widgets show traffic and cache hit percentage. One Worker widget shows requests and errors. Zone and certificate widgets show current status. Bind each to one resource with the corresponding read operation. Check the retrieval timestamp and status before use. A preview under test/fixtures is synthetic and independent of the installed package.
+
+For interface changes, keep English as the source and preserve the parameter names in zh-Hans. A third locale can translate individual keys with English fallback. The CLI preview uses an isolated AIDES_DESKTOP executable.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" preview component views/traffic.json normal test/fixtures/preview.json zh-Hans
+~~~

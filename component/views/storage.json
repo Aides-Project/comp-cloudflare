@@ -49,7 +49,9 @@
         "start",
         "end",
         "timezone",
-        "bytes"
+        "bytes",
+        "objects",
+        "metadataBytes"
       ],
       "columns": {
         "status": {
@@ -87,6 +89,12 @@
         },
         "bytes": {
           "label": "@l10n:field.bytes"
+        },
+        "objects": {
+          "label": "@l10n:field.objects"
+        },
+        "metadataBytes": {
+          "label": "@l10n:field.metadataBytes"
         }
       }
     },

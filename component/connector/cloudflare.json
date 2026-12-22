@@ -329,6 +329,9 @@
                 },
                 "asOf": {
                   "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
                 }
               },
               "required": [
@@ -2812,6 +2815,12 @@
           "bytes": {
             "type": "number"
           },
+          "objects": {
+            "type": "number"
+          },
+          "metadataBytes": {
+            "type": "number"
+          },
           "items": {
             "type": "array",
             "items": {
@@ -2822,6 +2831,18 @@
                 },
                 "detail": {
                   "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "objects": {
+                  "type": "number"
+                },
+                "metadataBytes": {
+                  "type": "number"
+                },
+                "bytes": {
+                  "type": "number"
                 }
               },
               "required": [
@@ -2886,6 +2907,12 @@
                   "type": "string"
                 },
                 "bytes": {
+                  "type": "number"
+                },
+                "objects": {
+                  "type": "number"
+                },
+                "metadataBytes": {
                   "type": "number"
                 }
               },
@@ -3161,7 +3188,7 @@
     },
     {
       "id": "dnscreate",
-      "name": "Review addition",
+      "name": "Review addition to DNS",
       "aliases": [
         "复核新增 DNS 记录"
       ],
@@ -3379,7 +3406,7 @@
     },
     {
       "id": "dnsupdate",
-      "name": "Review changes",
+      "name": "Review changes to DNS",
       "aliases": [
         "复核修改 DNS 记录"
       ],
@@ -3641,7 +3668,7 @@
     },
     {
       "id": "dnsdelete",
-      "name": "Review deletion",
+      "name": "Review deletion from DNS",
       "aliases": [
         "复核删除 DNS 记录"
       ],
