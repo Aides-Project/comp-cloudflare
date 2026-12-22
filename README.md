@@ -50,3 +50,12 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Use synthetic fixtures in an isolated debug workspace. Never test against a production zone.
+
+## Review changes
+
+Grant zone.read plus dns.read and dns.write for DNS changes, or zone.read plus cache.purge for cache purges. Use a separate narrow binding for each. Check Cloudflare permissions separately.
+
+- In DNS records, select an entry and compare the existing and proposed full name, value, TTL and proxy setting. The record type stays fixed. Review deletion against the original record. To add an A, AAAA, CNAME or TXT record, open Add a DNS record and fill all fields. Use a lowercase ASCII name and a single quoted line for TXT. TTL 1 means automatic. Manual TTL is 60–86400 seconds. Proxied records require TTL 1. Do not proxy TXT.
+- Approve one operation at a time. Aides checks the bound account, zone and prior record before submission and verifies the result. Provider changes between checks can still race. Stop on conflict, reload and compare records. If the receipt is uncertain, check DNS and provider history without repeating the write.
+- Open Clear cached URLs. Check the zone. Enter up to ten exact HTTPS URLs and choose the button beneath the last intended URL. Review the count and complete URL list. Do not enter wildcard targets or sensitive query values. Accepted means Cloudflare acknowledged the request. Check cache behavior separately. Do not repeat uncertain purges.
+- Deployment, broad purges, account changes and protection edits are outside this component.

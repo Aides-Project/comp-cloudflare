@@ -3158,6 +3158,898 @@
           "id": "cloudflare"
         }
       }
+    },
+    {
+      "id": "dnscreate",
+      "name": "Review addition",
+      "aliases": [
+        "复核新增 DNS 记录"
+      ],
+      "description": "One record in Account ID/Zone ID. Read DNS before review. Verify by fresh read. Never replay an uncertain change.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "TXT"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "ttl": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "proxied": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resource",
+          "type",
+          "name",
+          "content",
+          "ttl",
+          "proxied"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "ttl": {
+                  "type": "integer"
+                },
+                "proxied": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "dnsupdate",
+      "name": "Review changes",
+      "aliases": [
+        "复核修改 DNS 记录"
+      ],
+      "description": "One record in Account ID/Zone ID. Read DNS before review. Verify by fresh read. Never replay an uncertain change. Keep type and use exact old fields and version.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "oldName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "oldType": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "TXT"
+            ]
+          },
+          "oldContent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "oldTTL": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "oldProxied": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "TXT"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "ttl": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "proxied": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "oldName",
+          "oldType",
+          "oldContent",
+          "oldTTL",
+          "oldProxied",
+          "type",
+          "name",
+          "content",
+          "ttl",
+          "proxied"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "ttl": {
+                  "type": "integer"
+                },
+                "proxied": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "dnsdelete",
+      "name": "Review deletion",
+      "aliases": [
+        "复核删除 DNS 记录"
+      ],
+      "description": "One record in Account ID/Zone ID. Read DNS before review. Verify by fresh read. Never replay an uncertain change. Confirm the exact ID, version and old fields.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "oldName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "oldType": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "TXT"
+            ]
+          },
+          "oldContent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "oldTTL": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "oldProxied": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "oldName",
+          "oldType",
+          "oldContent",
+          "oldTTL",
+          "oldProxied"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "ttl": {
+                  "type": "integer"
+                },
+                "proxied": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "delete",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "delete",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "purge",
+      "name": "Review selected URLs",
+      "aliases": [
+        "复核清除指定 URL 的缓存"
+      ],
+      "description": "Only the exact 1–10 approved HTTPS URLs within the zone. Accepted means submitted. Do not replay.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "maxItems": 10,
+            "minItems": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "resource",
+          "urls",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
     }
   ]
 }

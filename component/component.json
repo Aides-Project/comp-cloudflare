@@ -93,6 +93,14 @@
       "requires": [
         "connector:cloudflare"
       ]
+    },
+    {
+      "id": "cache",
+      "name": "Clear cached URLs",
+      "entry": "views/cache.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
     }
   ]
 }

@@ -2037,5 +2037,1152 @@
       "days": 2
     },
     "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnscreate",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnscreate",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnscreate",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnscreate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnsupdate",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnsupdate",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnsupdate",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "proxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "A",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnsdelete",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnsdelete",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "output": {
+      "status": "verified",
+      "source": "Cloudflare · dnsdelete",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldTTL": 1,
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldProxied": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsdelete",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "output": {
+      "status": "accepted",
+      "source": "Cloudflare · purge",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "output": {
+      "status": "accepted",
+      "source": "Cloudflare · purge",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "output": {
+      "status": "accepted",
+      "source": "Cloudflare · purge",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "view",
+    "input": {
+      "urls": [
+        "https://www.example.org/a"
+      ],
+      "count": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "count": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [],
+      "count": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "purge",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "urls": [
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a",
+        "https://www.example.org/a"
+      ],
+      "count": 11
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dnsupdate",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "cccccccccccccccccccccccccccccccc",
+      "version": "first",
+      "oldName": "www.example.org",
+      "oldType": "A",
+      "oldContent": "192.0.2.1",
+      "oldTTL": 1,
+      "oldProxied": false,
+      "type": "MX",
+      "name": "www.example.org",
+      "content": "192.0.2.2",
+      "ttl": 120,
+      "proxied": false
+    },
+    "expect": "deny"
   }
 ]

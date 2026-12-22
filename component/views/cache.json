@@ -1,0 +1,979 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.cache.name",
+  "accessibility": "@l10n:view.cache.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "many": false,
+    "url1": "",
+    "url2": "",
+    "url3": "",
+    "url4": "",
+    "url5": "",
+    "url6": "",
+    "url7": "",
+    "url8": "",
+    "url9": "",
+    "url10": ""
+  },
+  "dataSources": [
+    {
+      "id": "zone",
+      "operation": "zone",
+      "name": "@l10n:operation.zone",
+      "input": {}
+    }
+  ],
+  "actions": [
+    {
+      "id": "purge1",
+      "operation": "purge",
+      "name": "@l10n:operation.purge1",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "purge2",
+      "operation": "purge",
+      "name": "@l10n:operation.purge2",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2"
+        ],
+        "count": 2
+      }
+    },
+    {
+      "id": "purge3",
+      "operation": "purge",
+      "name": "@l10n:operation.purge3",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "id": "purge4",
+      "operation": "purge",
+      "name": "@l10n:operation.purge4",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "id": "purge5",
+      "operation": "purge",
+      "name": "@l10n:operation.purge5",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4",
+          "$state.url5"
+        ],
+        "count": 5
+      }
+    },
+    {
+      "id": "purge6",
+      "operation": "purge",
+      "name": "@l10n:operation.purge6",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4",
+          "$state.url5",
+          "$state.url6"
+        ],
+        "count": 6
+      }
+    },
+    {
+      "id": "purge7",
+      "operation": "purge",
+      "name": "@l10n:operation.purge7",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4",
+          "$state.url5",
+          "$state.url6",
+          "$state.url7"
+        ],
+        "count": 7
+      }
+    },
+    {
+      "id": "purge8",
+      "operation": "purge",
+      "name": "@l10n:operation.purge8",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4",
+          "$state.url5",
+          "$state.url6",
+          "$state.url7",
+          "$state.url8"
+        ],
+        "count": 8
+      }
+    },
+    {
+      "id": "purge9",
+      "operation": "purge",
+      "name": "@l10n:operation.purge9",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4",
+          "$state.url5",
+          "$state.url6",
+          "$state.url7",
+          "$state.url8",
+          "$state.url9"
+        ],
+        "count": 9
+      }
+    },
+    {
+      "id": "purge10",
+      "operation": "purge",
+      "name": "@l10n:operation.purge10",
+      "input": {
+        "resource": "$data.zone.resource",
+        "urls": [
+          "$state.url1",
+          "$state.url2",
+          "$state.url3",
+          "$state.url4",
+          "$state.url5",
+          "$state.url6",
+          "$state.url7",
+          "$state.url8",
+          "$state.url9",
+          "$state.url10"
+        ],
+        "count": 10
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.resource"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.resource",
+          "source": "zone",
+          "fields": [
+            "resource"
+          ],
+          "columns": {
+            "resource": {
+              "label": "@l10n:field.resource"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.source",
+          "source": "zone",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.status",
+          "source": "zone",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.asOf",
+          "source": "zone",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "@l10n:operation.zone",
+      "source": "zone",
+      "fields": [
+        "id",
+        "name",
+        "status"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:purge.risk"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:purge.count"
+    },
+    {
+      "type": "input",
+      "id": "url1",
+      "title": "@l10n:url.purge1",
+      "required": true
+    },
+    {
+      "type": "button",
+      "title": "@l10n:operation.purge1",
+      "action": "purge1"
+    },
+    {
+      "type": "toggle",
+      "id": "many",
+      "title": "@l10n:purge.batch"
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "many",
+      "children": [
+        {
+          "type": "input",
+          "id": "url2",
+          "title": "@l10n:url.purge2",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge2",
+          "action": "purge2"
+        },
+        {
+          "type": "input",
+          "id": "url3",
+          "title": "@l10n:url.purge3",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge3",
+          "action": "purge3"
+        },
+        {
+          "type": "input",
+          "id": "url4",
+          "title": "@l10n:url.purge4",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge4",
+          "action": "purge4"
+        },
+        {
+          "type": "input",
+          "id": "url5",
+          "title": "@l10n:url.purge5",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge5",
+          "action": "purge5"
+        },
+        {
+          "type": "input",
+          "id": "url6",
+          "title": "@l10n:url.purge6",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge6",
+          "action": "purge6"
+        },
+        {
+          "type": "input",
+          "id": "url7",
+          "title": "@l10n:url.purge7",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge7",
+          "action": "purge7"
+        },
+        {
+          "type": "input",
+          "id": "url8",
+          "title": "@l10n:url.purge8",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge8",
+          "action": "purge8"
+        },
+        {
+          "type": "input",
+          "id": "url9",
+          "title": "@l10n:url.purge9",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge9",
+          "action": "purge9"
+        },
+        {
+          "type": "input",
+          "id": "url10",
+          "title": "@l10n:url.purge10",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.purge10",
+          "action": "purge10"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "purge1",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge1",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge2",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge2",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge3",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge3",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge4",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge4",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge5",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge5",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge6",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge6",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge7",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge7",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge8",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge8",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge9",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge9",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge10",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "purge10",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    }
+  ]
+}

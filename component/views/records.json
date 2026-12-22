@@ -5,7 +5,17 @@
   "emptyState": "@l10n:empty",
   "errorState": "@l10n:error",
   "state": {
-    "cursor": "1"
+    "cursor": "1",
+    "newtype": "A",
+    "editname": "",
+    "editcontent": "",
+    "editttl": 1,
+    "editproxied": false,
+    "newname": "",
+    "newcontent": "",
+    "newttl": 1,
+    "newproxied": false,
+    "showcreate": false
   },
   "dataSources": [
     {
@@ -17,7 +27,56 @@
       }
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "id": "dnscreate",
+      "operation": "dnscreate",
+      "name": "@l10n:operation.dnscreate",
+      "input": {
+        "resource": "$data.dns.resource",
+        "type": "$state.newtype",
+        "name": "$state.newname",
+        "content": "$state.newcontent",
+        "ttl": "$state.newttl",
+        "proxied": "$state.newproxied"
+      }
+    },
+    {
+      "id": "dnsupdate",
+      "operation": "dnsupdate",
+      "name": "@l10n:operation.dnsupdate",
+      "input": {
+        "resource": "$data.dns.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "oldName": "$row.name",
+        "oldType": "$row.type",
+        "oldContent": "$row.content",
+        "oldTTL": "$row.ttl",
+        "oldProxied": "$row.proxied",
+        "type": "$row.type",
+        "name": "$state.editname",
+        "content": "$state.editcontent",
+        "ttl": "$state.editttl",
+        "proxied": "$state.editproxied"
+      }
+    },
+    {
+      "id": "dnsdelete",
+      "operation": "dnsdelete",
+      "name": "@l10n:operation.dnsdelete",
+      "input": {
+        "resource": "$data.dns.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "oldName": "$row.name",
+        "oldType": "$row.type",
+        "oldContent": "$row.content",
+        "oldTTL": "$row.ttl",
+        "oldProxied": "$row.proxied"
+      }
+    }
+  ],
   "layout": [
     {
       "type": "binding",
@@ -187,6 +246,68 @@
       "text": "@l10n:states"
     },
     {
+      "type": "text",
+      "text": "@l10n:dns.limits"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:dns.confirm"
+    },
+    {
+      "type": "toggle",
+      "id": "showcreate",
+      "title": "@l10n:dns.new"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:dns.add",
+      "children": [
+        {
+          "type": "picker",
+          "id": "newtype",
+          "title": "@l10n:field.type",
+          "required": true,
+          "options": [
+            "A",
+            "AAAA",
+            "CNAME",
+            "TXT"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "newname",
+          "title": "@l10n:field.name",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "newcontent",
+          "title": "@l10n:field.content",
+          "required": true
+        },
+        {
+          "type": "number",
+          "id": "newttl",
+          "title": "@l10n:field.ttl",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "toggle",
+          "id": "newproxied",
+          "title": "@l10n:field.proxied",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.dnscreate",
+          "action": "dnscreate"
+        }
+      ],
+      "visibleWhen": "showcreate"
+    },
+    {
       "type": "table",
       "title": "@l10n:operation.dns",
       "source": "dns",
@@ -220,6 +341,225 @@
         },
         "version": {
           "label": "@l10n:field.version"
+        }
+      },
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:dns.review"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:dns.proposed",
+          "children": [
+            {
+              "type": "input",
+              "id": "editname",
+              "title": "@l10n:field.name",
+              "initialField": "name",
+              "required": true
+            },
+            {
+              "type": "input",
+              "id": "editcontent",
+              "title": "@l10n:field.content",
+              "initialField": "content",
+              "required": true
+            },
+            {
+              "type": "number",
+              "id": "editttl",
+              "title": "@l10n:field.ttl",
+              "initialField": "ttl",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "toggle",
+              "id": "editproxied",
+              "title": "@l10n:field.proxied",
+              "initialField": "proxied",
+              "required": false
+            },
+            {
+              "type": "button",
+              "title": "@l10n:operation.dnsupdate",
+              "action": "dnsupdate"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "@l10n:dns.remove",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:operation.dnsdelete",
+              "action": "dnsdelete"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "dnscreate",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "dnscreate",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "dnsupdate",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "dnsupdate",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "dnsdelete",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "dnsdelete",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
         }
       }
     }
