@@ -1,0 +1,429 @@
+{
+  "connections": [
+    {
+      "id": "cloudflare",
+      "origin": "https://api.cloudflare.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "target",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "status",
+      "name": "Check local connection",
+      "aliases": [
+        "查看连接状态"
+      ],
+      "description": "Check local credential availability only.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "expired",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "account",
+        "action": "status"
+      }
+    },
+    {
+      "id": "zones",
+      "name": "List zones in this account",
+      "aliases": [
+        "列出账户域名"
+      ],
+      "description": "Use an Account ID and the returned next page if available. Verify ownership before binding a zone.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "nameservers": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "zone",
+      "name": "Zone and nameservers",
+      "aliases": [
+        "域名状态与名称服务器"
+      ],
+      "description": "Check Account ID/Zone ID, status and authoritative nameservers.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "nameservers": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    }
+  ]
+}
