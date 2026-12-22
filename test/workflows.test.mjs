@@ -52,3 +52,13 @@ test('Chat covers every interactive route and checks incomplete and unknown outc
   for(const op of connector.operations.filter(x=>x.availability.includes('agent')))assert(body.includes(op.id),op.id)
   for(const word of ['Never repeat','partial','untrusted','retryAfter','approval','oldTTL'])assert(body.includes(word))
 })
+
+test('Each analytics widget preview is a single rolling day including zero errors',()=>{
+  const sample=JSON.parse(readFileSync(new URL('./fixtures/widgets.json',import.meta.url)))
+  for(const op of ['traffic','workerstats']){
+    assert.equal(Date.parse(sample[op].end)-Date.parse(sample[op].start),86400000)
+    assert.equal(sample[op].items.length,1)
+    assert.equal(sample[op].items[0].requests,sample[op].requests)
+  }
+  assert.equal(sample.workerstats.errors,0)
+})
