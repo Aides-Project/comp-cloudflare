@@ -1,0 +1,627 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.traffic.name",
+  "accessibility": "@l10n:view.traffic.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "traffic",
+      "operation": "traffic",
+      "name": "@l10n:operation.traffic",
+      "input": {
+        "days": 7
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "day",
+      "operation": "traffic",
+      "name": "@l10n:operation.day",
+      "input": {
+        "days": 1
+      }
+    },
+    {
+      "id": "security",
+      "operation": "security",
+      "name": "@l10n:operation.security",
+      "input": {
+        "days": 7
+      }
+    },
+    {
+      "id": "eventsday",
+      "operation": "security",
+      "name": "@l10n:operation.eventsday",
+      "input": {
+        "days": 1
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:week",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.resource"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.resource",
+              "source": "traffic",
+              "fields": [
+                "resource"
+              ],
+              "columns": {
+                "resource": {
+                  "label": "@l10n:field.resource"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.source"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.source",
+              "source": "traffic",
+              "fields": [
+                "source"
+              ],
+              "columns": {
+                "source": {
+                  "label": "@l10n:field.source"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.status"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.status",
+              "source": "traffic",
+              "fields": [
+                "status"
+              ],
+              "columns": {
+                "status": {
+                  "label": "@l10n:field.status"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.asOf"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.asOf",
+              "source": "traffic",
+              "fields": [
+                "asOf"
+              ],
+              "columns": {
+                "asOf": {
+                  "label": "@l10n:field.asOf"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.retryAfter"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.retryAfter",
+              "source": "traffic",
+              "fields": [
+                "retryAfter"
+              ],
+              "columns": {
+                "retryAfter": {
+                  "label": "@l10n:field.retryAfter"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.start"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.start",
+              "source": "traffic",
+              "fields": [
+                "start"
+              ],
+              "columns": {
+                "start": {
+                  "label": "@l10n:field.start"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.end"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.end",
+              "source": "traffic",
+              "fields": [
+                "end"
+              ],
+              "columns": {
+                "end": {
+                  "label": "@l10n:field.end"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.timezone"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.timezone",
+              "source": "traffic",
+              "fields": [
+                "timezone"
+              ],
+              "columns": {
+                "timezone": {
+                  "label": "@l10n:field.timezone"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.sampling"
+            },
+            {
+              "type": "text",
+              "title": "@l10n:field.sampling",
+              "source": "traffic",
+              "fields": [
+                "sampling"
+              ],
+              "columns": {
+                "sampling": {
+                  "label": "@l10n:field.sampling"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "stat",
+              "title": "@l10n:field.requests",
+              "source": "traffic",
+              "fields": [
+                "requests"
+              ],
+              "columns": {
+                "requests": {
+                  "label": "@l10n:field.requests"
+                }
+              }
+            },
+            {
+              "type": "stat",
+              "title": "@l10n:field.errors",
+              "source": "traffic",
+              "fields": [
+                "errors"
+              ],
+              "columns": {
+                "errors": {
+                  "label": "@l10n:field.errors"
+                }
+              }
+            },
+            {
+              "type": "stat",
+              "title": "@l10n:field.bytes",
+              "source": "traffic",
+              "fields": [
+                "bytes"
+              ],
+              "columns": {
+                "bytes": {
+                  "label": "@l10n:field.bytes"
+                }
+              }
+            },
+            {
+              "type": "stat",
+              "title": "@l10n:field.hitRate",
+              "source": "traffic",
+              "fields": [
+                "hitRate"
+              ],
+              "columns": {
+                "hitRate": {
+                  "label": "@l10n:field.hitRate"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    },
+    {
+      "type": "chart",
+      "source": "traffic",
+      "title": "@l10n:chart",
+      "fields": [
+        "date",
+        "requests"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "title": "@l10n:operation.traffic",
+      "source": "traffic",
+      "fields": [
+        "date",
+        "requests",
+        "errors",
+        "bytes",
+        "hitRate"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        },
+        "bytes": {
+          "label": "@l10n:field.bytes"
+        },
+        "hitRate": {
+          "label": "@l10n:field.hitRate"
+        }
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:operation.day",
+          "action": "day"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.security",
+          "action": "security"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.eventsday",
+          "action": "eventsday"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "day",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter",
+        "sampling",
+        "start",
+        "end",
+        "timezone",
+        "requests",
+        "errors",
+        "bytes",
+        "hitRate"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        },
+        "sampling": {
+          "label": "@l10n:field.sampling"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "timezone": {
+          "label": "@l10n:field.timezone"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        },
+        "bytes": {
+          "label": "@l10n:field.bytes"
+        },
+        "hitRate": {
+          "label": "@l10n:field.hitRate"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "day",
+      "itemsKey": "items",
+      "fields": [
+        "date",
+        "requests",
+        "errors",
+        "bytes",
+        "hitRate"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "requests": {
+          "label": "@l10n:field.requests"
+        },
+        "errors": {
+          "label": "@l10n:field.errors"
+        },
+        "bytes": {
+          "label": "@l10n:field.bytes"
+        },
+        "hitRate": {
+          "label": "@l10n:field.hitRate"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "security",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter",
+        "sampling",
+        "start",
+        "end",
+        "timezone",
+        "events"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        },
+        "sampling": {
+          "label": "@l10n:field.sampling"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "timezone": {
+          "label": "@l10n:field.timezone"
+        },
+        "events": {
+          "label": "@l10n:field.events"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "security",
+      "itemsKey": "items",
+      "fields": [
+        "date",
+        "events"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "events": {
+          "label": "@l10n:field.events"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "eventsday",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter",
+        "sampling",
+        "start",
+        "end",
+        "timezone",
+        "events"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        },
+        "sampling": {
+          "label": "@l10n:field.sampling"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "timezone": {
+          "label": "@l10n:field.timezone"
+        },
+        "events": {
+          "label": "@l10n:field.events"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "eventsday",
+      "itemsKey": "items",
+      "fields": [
+        "date",
+        "events"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date"
+        },
+        "events": {
+          "label": "@l10n:field.events"
+        }
+      }
+    }
+  ]
+}

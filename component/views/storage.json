@@ -1,0 +1,115 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.storage.name",
+  "accessibility": "@l10n:view.storage.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "usage",
+      "operation": "usage",
+      "name": "@l10n:operation.usage",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:select.r2"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:operation.usage",
+          "action": "usage"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "usage",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter",
+        "sampling",
+        "start",
+        "end",
+        "timezone",
+        "bytes"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        },
+        "sampling": {
+          "label": "@l10n:field.sampling"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "timezone": {
+          "label": "@l10n:field.timezone"
+        },
+        "bytes": {
+          "label": "@l10n:field.bytes"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "usage",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    }
+  ]
+}

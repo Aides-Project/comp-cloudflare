@@ -308,5 +308,1734 @@
       "secret": "invalid"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · settings",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · settings",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "settings",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · settings",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · certificates",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "sample",
+          "status": "active"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · certificates",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "sample",
+          "status": "active"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · certificates",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "sample",
+          "status": "active"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "certificates",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · certificates",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "sample",
+          "status": "active"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · dns",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "cccccccccccccccccccccccccccccccc",
+          "name": "www.example.org",
+          "type": "A",
+          "content": "192.0.2.1",
+          "ttl": 1,
+          "proxied": false,
+          "version": "first"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · dns",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "cccccccccccccccccccccccccccccccc",
+          "name": "www.example.org",
+          "type": "A",
+          "content": "192.0.2.1",
+          "ttl": 1,
+          "proxied": false,
+          "version": "first"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "dns",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cursor": "1"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · dns",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "id": "cccccccccccccccccccccccccccccccc",
+          "name": "www.example.org",
+          "type": "A",
+          "content": "192.0.2.1",
+          "ttl": 1,
+          "proxied": false,
+          "version": "first"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · traffic",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0,
+          "bytes": 1024,
+          "hitRate": 25
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "bytes": 1024,
+      "hitRate": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · traffic",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0,
+          "bytes": 1024,
+          "hitRate": 25
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "bytes": 1024,
+      "hitRate": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 1
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · traffic",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0,
+          "bytes": 1024,
+          "hitRate": 25
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "bytes": 1024,
+      "hitRate": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · traffic",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0,
+          "bytes": 1024,
+          "hitRate": 25
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "bytes": 1024,
+      "hitRate": 25,
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · security",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "events": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "events": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · security",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "events": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "events": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "security",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · security",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "events": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "events": 0,
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workerstats",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workerstats",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 1
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workerstats",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 7,
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workerstats",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "days": 7
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workerstats",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workers",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workers",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "workers",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · workers",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · versions",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · versions",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · versions",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · deployments",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · deployments",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · deployments",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/worker/edge",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · pages",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · pages",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pages",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · pages",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · pagedeployments",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · pagedeployments",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "pagedeployments",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · pagedeployments",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/pages/site",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · buckets",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · buckets",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "buckets",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · buckets",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "name": "sample"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · usage",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · usage",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "usage",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · usage",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/r2/store",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example"
+        }
+      ],
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · refresh",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0,
+          "bytes": 1024,
+          "hitRate": 25
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "bytes": 1024,
+      "hitRate": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "script",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "widget",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "agent",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "view",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "ok",
+      "source": "Cloudflare · refresh",
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [
+        {
+          "title": "Sample",
+          "detail": "Example",
+          "date": "2026-12-15",
+          "requests": 100,
+          "errors": 0,
+          "bytes": 1024,
+          "hitRate": 25
+        }
+      ],
+      "start": "2026-12-15T00:00:00Z",
+      "end": "2026-12-22T00:00:00Z",
+      "timezone": "UTC",
+      "sampling": "Synthetic",
+      "requests": 100,
+      "errors": 0,
+      "bytes": 1024,
+      "hitRate": 25,
+      "secret": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "view",
+    "input": {
+      "days": 7
+    },
+    "output": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "Cloudflare · traffic",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [],
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "view",
+    "input": {
+      "days": 7
+    },
+    "output": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "Cloudflare · traffic",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [],
+      "status": "restricted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "view",
+    "input": {
+      "days": 7
+    },
+    "output": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "Cloudflare · traffic",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [],
+      "status": "unavailable"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "view",
+    "input": {
+      "days": 7
+    },
+    "output": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "Cloudflare · traffic",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [],
+      "status": "partial"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "view",
+    "input": {
+      "days": 7
+    },
+    "output": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "Cloudflare · traffic",
+      "asOf": "2026-12-22T00:00:00Z",
+      "items": [],
+      "status": "rateLimited",
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "cloudflare",
+    "operation": "traffic",
+    "caller": "agent",
+    "input": {
+      "days": 2
+    },
+    "expect": "deny"
   }
 ]

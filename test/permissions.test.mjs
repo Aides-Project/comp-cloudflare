@@ -25,3 +25,27 @@ test('One fixed account declaration, one selector slot and no script or unscoped
     assert(op.effects.includes('outbound'))
   }
 })
+
+test('Every supported read has a native route. Screens never submit changes on load',async()=>{
+  const {default:m}=await import('../component/component.json',{with:{type:'json'}})
+  const pages=await Promise.all(m.views.map(async v=>(await import('../component/'+v.entry,{with:{type:'json'}})).default))
+  const seen=new Set()
+  for(const p of pages){
+    assert.equal(p.presentationVersion,4)
+    for(const source of p.dataSources) {
+      const op=connector.operations.find(x=>x.id===source.operation)
+      assert(op.effects.every(effect=>['read','outbound'].includes(effect)))
+    }
+    for(const ref of [...p.dataSources,...p.actions]) seen.add(ref.operation)
+  }
+  assert.deepEqual(seen,new Set(connector.operations.filter(x=>x.availability.includes('view')).map(x=>x.id)))
+})
+test('Background authorization is independent from interactive analytics',()=>{
+  const jobs=connector.operations.filter(x=>x.availability.includes('automation'))
+  assert.equal(jobs.length,1)
+  const [op]=jobs
+  assert.equal(op.execution.capability,'sync')
+  assert.deepEqual(op.availability,['automation'])
+  assert.deepEqual(op.effects,['read','outbound'])
+  assert.deepEqual(op.input.required,['resource'])
+})

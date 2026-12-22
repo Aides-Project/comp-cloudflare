@@ -12,6 +12,23 @@ Inspect selected Cloudflare resources. Requires Aides 0.8.0 or later with the Cl
 | --- | --- | --- |
 | Account ID | zones | zone.read |
 | Account ID/Zone ID | zone | zone.read |
+| Account ID/Zone ID | settings, certificates, dns | zone.read plus settings.read, ssl.read or dns.read respectively |
+| Account ID/Zone ID | traffic, security | zone.read and analytics.read |
+| Account ID | workers, pages, buckets | account.read plus workers.read, pages.read or r2.read respectively |
+| Account ID/worker/script name | versions, deployments | account.read and workers.read |
+| Account ID/worker/script name | workerstats | account.read and analytics.read |
+| Account ID/pages/project name | pagedeployments | account.read and pages.read |
+| Account ID/r2/bucket name | usage | account.read, r2.read and analytics.read |
+
+Use status with the account page to see credential availability. OAuth also requires account.read. The scope labels above are local host permissions. Use the service-specific Cloudflare read permissions for cache and TLS settings, certificate packs, Workers scripts, Pages projects, R2 and analytics as applicable.
+
+## Inspect a resource
+
+Open the account page and choose the list to read. Copy the returned next page or cursor into the continuation field on the same binding. Use the same list when continuing. In DNS records enter the page number and press Search. Use the reload button to read fresh data after a change.
+
+Open Zone traffic or Worker analytics for the rolling seven-day view. Read the dates, time zone, scope, source, sample limits and retrieval time with the totals. Use the 24-hour action for a shorter view. Zone errors count 5xx responses. Missing measures remain unavailable. Interpret empty as no returned entries, partial as incomplete coverage, restricted as a permission or plan limit and unavailable as a service failure. For rateLimited wait at least the returned retry interval. Check uncertain results against a fresh read.
+
+To schedule a bounded 24-hour read, grant refresh on a zone or Worker binding with the same analytics scopes. Add a read-only rule in Aides with the exact resource, an explicit schedule, network permission and budget. Disable the rule to stop refreshes.
 
 ## Data and removal
 

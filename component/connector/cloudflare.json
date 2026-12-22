@@ -424,6 +424,2740 @@
           "id": "cloudflare"
         }
       }
+    },
+    {
+      "id": "settings",
+      "name": "Cache, TLS and protection settings",
+      "aliases": [
+        "缓存、TLS 和防护配置"
+      ],
+      "description": "Read supported settings for Account ID/Zone ID.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "certificates",
+      "name": "Certificate status",
+      "aliases": [
+        "证书状态"
+      ],
+      "description": "List certificate states for Account ID/Zone ID.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "dns",
+      "name": "Read DNS records",
+      "aliases": [
+        "查看 DNS 记录"
+      ],
+      "description": "Use Account ID/Zone ID. Follow next. Only review a write with a current unredacted record.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "ttl": {
+                  "type": "integer"
+                },
+                "proxied": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "traffic",
+      "name": "Requests, bytes, 5xx errors and cache hit rate",
+      "aliases": [
+        "七天请求量、流量、错误与缓存命中率"
+      ],
+      "description": "Read 24 hours (1) or 7 days (7) for Account ID/Zone ID. Report missing metrics, source, dates, time zone and sampling.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "days": {
+            "type": "integer",
+            "enum": [
+              1,
+              7
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sampling": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "requests": {
+            "type": "number"
+          },
+          "errors": {
+            "type": "number"
+          },
+          "bytes": {
+            "type": "number"
+          },
+          "hitRate": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "number"
+                },
+                "errors": {
+                  "type": "number"
+                },
+                "bytes": {
+                  "type": "number"
+                },
+                "hitRate": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "number"
+                },
+                "errors": {
+                  "type": "number"
+                },
+                "bytes": {
+                  "type": "number"
+                },
+                "hitRate": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "security",
+      "name": "Security events",
+      "aliases": [
+        "安全事件"
+      ],
+      "description": "Read 24 hours (1) or 7 days (7) for Account ID/Zone ID. Report missing metrics, source, dates, time zone and sampling.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "days": {
+            "type": "integer",
+            "enum": [
+              1,
+              7
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sampling": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "events": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "events": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "events": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "workerstats",
+      "name": "Worker requests and errors",
+      "aliases": [
+        "Workers 请求与错误"
+      ],
+      "description": "Read 24 hours (1) or 7 days (7) for Account ID/worker/script. Report missing metrics, source, dates, time zone and sampling.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "days": {
+            "type": "integer",
+            "enum": [
+              1,
+              7
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sampling": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "requests": {
+            "type": "number"
+          },
+          "errors": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "number"
+                },
+                "errors": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "number"
+                },
+                "errors": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "workers",
+      "name": "Workers",
+      "aliases": [
+        "列出 Workers"
+      ],
+      "description": "Read Workers for Account ID.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "versions",
+      "name": "Worker versions",
+      "aliases": [
+        "Worker 版本"
+      ],
+      "description": "Read Worker versions for Account ID/worker/script. Pass next as cursor to continue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "deployments",
+      "name": "Worker deployments",
+      "aliases": [
+        "Worker 部署"
+      ],
+      "description": "Read Worker deployments for Account ID/worker/script.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "pages",
+      "name": "Pages projects",
+      "aliases": [
+        "Pages 项目"
+      ],
+      "description": "Read Pages projects for Account ID. Pass next as cursor to continue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "pagedeployments",
+      "name": "Pages deployments",
+      "aliases": [
+        "Pages 部署"
+      ],
+      "description": "Read Pages deployments for Account ID/pages/project. Pass next as cursor to continue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "buckets",
+      "name": "R2 buckets",
+      "aliases": [
+        "R2 存储桶"
+      ],
+      "description": "Read R2 buckets for Account ID. Pass next as cursor to continue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "usage",
+      "name": "R2 usage",
+      "aliases": [
+        "R2 用量"
+      ],
+      "description": "Read R2 usage for Account ID/r2/bucket.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sampling": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
+    },
+    {
+      "id": "refresh",
+      "name": "Refresh the 24-hour snapshot",
+      "aliases": [
+        "刷新最近 24 小时快照"
+      ],
+      "description": "Scheduled read of the selected zone or Worker with a separate network budget.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "accepted",
+              "verified",
+              "observed"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sampling": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "requests": {
+            "type": "number"
+          },
+          "errors": {
+            "type": "number"
+          },
+          "bytes": {
+            "type": "number"
+          },
+          "hitRate": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "number"
+                },
+                "errors": {
+                  "type": "number"
+                },
+                "bytes": {
+                  "type": "number"
+                },
+                "hitRate": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512,
+            "minItems": 0
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited",
+                    "accepted",
+                    "verified",
+                    "observed"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "format": "resource"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "sampling": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "number"
+                },
+                "errors": {
+                  "type": "number"
+                },
+                "bytes": {
+                  "type": "number"
+                },
+                "hitRate": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "cloudflare",
+      "resources": [
+        "target"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "sync",
+        "action": "refresh",
+        "profile": {
+          "id": "cloudflare"
+        }
+      }
     }
   ]
 }

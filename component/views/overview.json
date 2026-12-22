@@ -1,0 +1,241 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.overview.name",
+  "accessibility": "@l10n:view.overview.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "zone",
+      "operation": "zone",
+      "name": "@l10n:operation.zone",
+      "input": {}
+    },
+    {
+      "id": "settings",
+      "operation": "settings",
+      "name": "@l10n:operation.settings",
+      "input": {}
+    },
+    {
+      "id": "certificates",
+      "operation": "certificates",
+      "name": "@l10n:operation.certificates",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:select.zone"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:operation.zone",
+          "action": "zone"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.settings",
+          "action": "settings"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.certificates",
+          "action": "certificates"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "zone",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "zone",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "status",
+        "id",
+        "nameservers"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "nameservers": {
+          "label": "@l10n:field.nameservers"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "settings",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "settings",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "certificates",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "certificates",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail",
+        "id",
+        "status"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    }
+  ]
+}

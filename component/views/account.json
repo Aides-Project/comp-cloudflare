@@ -1,0 +1,559 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.account.name",
+  "accessibility": "@l10n:view.account.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "cursor": ""
+  },
+  "dataSources": [
+    {
+      "id": "status",
+      "operation": "status",
+      "name": "@l10n:operation.status",
+      "input": {}
+    }
+  ],
+  "actions": [
+    {
+      "id": "zones",
+      "operation": "zones",
+      "name": "@l10n:operation.zones",
+      "input": {}
+    },
+    {
+      "id": "workers",
+      "operation": "workers",
+      "name": "@l10n:operation.workers",
+      "input": {}
+    },
+    {
+      "id": "pages",
+      "operation": "pages",
+      "name": "@l10n:operation.pages",
+      "input": {}
+    },
+    {
+      "id": "buckets",
+      "operation": "buckets",
+      "name": "@l10n:operation.buckets",
+      "input": {}
+    },
+    {
+      "id": "zonesmore",
+      "operation": "zones",
+      "name": "@l10n:operation.zonesmore",
+      "input": {
+        "cursor": "$state.cursor"
+      }
+    },
+    {
+      "id": "pagesmore",
+      "operation": "pages",
+      "name": "@l10n:operation.pagesmore",
+      "input": {
+        "cursor": "$state.cursor"
+      }
+    },
+    {
+      "id": "bucketsmore",
+      "operation": "buckets",
+      "name": "@l10n:operation.bucketsmore",
+      "input": {
+        "cursor": "$state.cursor"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:select.account"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.status",
+          "source": "status",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:credentials"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:operation.zones",
+          "action": "zones"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.workers",
+          "action": "workers"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.pages",
+          "action": "pages"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:operation.buckets",
+          "action": "buckets"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:pagination",
+      "children": [
+        {
+          "type": "input",
+          "id": "cursor",
+          "title": "@l10n:cursor",
+          "required": true
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:operation.zonesmore",
+              "action": "zonesmore"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:operation.pagesmore",
+              "action": "pagesmore"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:operation.bucketsmore",
+              "action": "bucketsmore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "zones",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "zones",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "id",
+        "status",
+        "nameservers"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "nameservers": {
+          "label": "@l10n:field.nameservers"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "workers",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "workers",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pages",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pages",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "buckets",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "buckets",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "zonesmore",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "zonesmore",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "id",
+        "status",
+        "nameservers"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "nameservers": {
+          "label": "@l10n:field.nameservers"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pagesmore",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pagesmore",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "bucketsmore",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "source",
+        "resource",
+        "zone",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "zone": {
+          "label": "@l10n:field.zone"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "bucketsmore",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    }
+  ]
+}

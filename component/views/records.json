@@ -1,0 +1,227 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.records.name",
+  "accessibility": "@l10n:view.records.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "cursor": "1"
+  },
+  "dataSources": [
+    {
+      "id": "dns",
+      "operation": "dns",
+      "name": "@l10n:operation.dns",
+      "input": {
+        "cursor": "$state.cursor"
+      }
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "search",
+      "id": "cursor",
+      "title": "@l10n:dns.page"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.resource"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.resource",
+          "source": "dns",
+          "fields": [
+            "resource"
+          ],
+          "columns": {
+            "resource": {
+              "label": "@l10n:field.resource"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.zone"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.zone",
+          "source": "dns",
+          "fields": [
+            "zone"
+          ],
+          "columns": {
+            "zone": {
+              "label": "@l10n:field.zone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.source",
+          "source": "dns",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.status",
+          "source": "dns",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.asOf",
+          "source": "dns",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.next"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.next",
+          "source": "dns",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retryAfter"
+        },
+        {
+          "type": "text",
+          "title": "@l10n:field.retryAfter",
+          "source": "dns",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    },
+    {
+      "type": "table",
+      "title": "@l10n:operation.dns",
+      "source": "dns",
+      "fields": [
+        "name",
+        "type",
+        "content",
+        "ttl",
+        "proxied",
+        "id",
+        "version"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "type": {
+          "label": "@l10n:field.type"
+        },
+        "content": {
+          "label": "@l10n:field.content"
+        },
+        "ttl": {
+          "label": "@l10n:field.ttl"
+        },
+        "proxied": {
+          "label": "@l10n:field.proxied"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        }
+      }
+    }
+  ]
+}

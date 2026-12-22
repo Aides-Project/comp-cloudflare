@@ -4,18 +4,95 @@
   "name": "Cloudflare",
   "version": "1.0.0",
   "minAidesVersion": "0.8.0",
-  "description": "Inspect the status of selected Cloudflare zones.",
+  "description": "Review Cloudflare zones, DNS, traffic, security events, Workers, Pages and R2.",
   "license": "MIT",
   "keywords": [
     "Cloudflare",
     "zones",
-    "域名"
+    "域名",
+    "DNS",
+    "CDN",
+    "SSL",
+    "TLS",
+    "R2",
+    "Workers",
+    "Pages",
+    "缓存",
+    "流量",
+    "请求量",
+    "安全事件"
   ],
   "connectors": [
     {
       "id": "cloudflare",
       "name": "Cloudflare",
       "entry": "connector/cloudflare.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "account",
+      "name": "Cloudflare account",
+      "entry": "views/account.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "deploy",
+      "name": "Worker releases",
+      "entry": "views/deploy.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "sites",
+      "name": "Pages deployments",
+      "entry": "views/sites.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "R2 usage",
+      "entry": "views/storage.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "overview",
+      "name": "Zone and protection",
+      "entry": "views/overview.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "traffic",
+      "name": "Zone traffic",
+      "entry": "views/traffic.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "workerstats",
+      "name": "Worker analytics",
+      "entry": "views/workerstats.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
+    },
+    {
+      "id": "records",
+      "name": "DNS records",
+      "entry": "views/records.json",
+      "requires": [
+        "connector:cloudflare"
+      ]
     }
   ]
 }
