@@ -125,5 +125,16 @@
   "access.dns": "读取记录需要 Zone Read 和 DNS Read。OAuth 仅限读取。变更需要另用具备 DNS 写入权限的 API 令牌，并逐次审批。",
   "access.purge": "OAuth 无法清除缓存。请另用仅限此域名且具备 Zone Read 和 Cache Purge 权限的 API 令牌，逐次核对请求。",
   "access.traffic": "使用具备域名和分析数据读取权限的受限 API 令牌。",
-  "access.workerstats": "使用具备账户和分析数据读取权限的受限 API 令牌。"
+  "access.workerstats": "使用具备账户和分析数据读取权限的受限 API 令牌。",
+  "ui.status.connected": "本地凭据可用",
+  "ui.status.expired": "凭据已过期",
+  "ui.status.unavailable": "暂不可用",
+  "ui.status.ok": "正常",
+  "ui.status.empty": "无结果",
+  "ui.status.partial": "部分结果",
+  "ui.status.restricted": "访问受限",
+  "ui.status.rateLimited": "请求受限",
+  "ui.status.accepted": "已受理请求",
+  "ui.status.verified": "变更已核实",
+  "ui.status.observed": "已观测"
 }

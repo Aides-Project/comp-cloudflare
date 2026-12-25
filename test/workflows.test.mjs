@@ -93,3 +93,18 @@ test('Connection guidance is visible before binding and distinguishes OAuth read
     }
   }
 })
+
+test('Host status labels cover the exact local and remote enums in both languages',()=>{
+  const expected=new Set(connector.operations.flatMap(op=>op.output.properties.status.enum).map(s=>'ui.status.'+s))
+  for (const copy of [en,zh]) {
+    assert.deepEqual(new Set(Object.keys(copy).filter(key=>key.startsWith('ui.status.'))),expected)
+    for (const key of expected) {
+      assert(copy[key].trim())
+      assert.notEqual(en[key],zh[key])
+    }
+  }
+  assert.match(en['ui.status.connected'],/Credential/)
+  assert.match(zh['ui.status.connected'],/本地凭据/)
+  assert.notEqual(en['ui.status.accepted'],en['ui.status.verified'])
+  assert.notEqual(zh['ui.status.accepted'],zh['ui.status.verified'])
+})
