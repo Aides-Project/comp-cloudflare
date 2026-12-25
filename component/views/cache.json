@@ -198,6 +198,10 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "text",
+      "text": "@l10n:access.purge"
+    },
+    {
       "type": "row",
       "children": [
         {

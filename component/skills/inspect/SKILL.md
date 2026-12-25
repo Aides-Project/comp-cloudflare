@@ -10,6 +10,14 @@ Never request credentials. Ask before choosing between bindings or ambiguous IDs
 Use a single authorized selector. Account names and zone names do not prove identity.
 A local status check says nothing about provider reachability or permissions.
 
+Use only permissions on the chosen binding. A restricted API token can read
+zones with zone.read alone. A token activity check does not verify zone access.
+When offered, OAuth is read-only. It requires account.read and zone.read for
+account verification and zone access. Read dns only with additional dns.read.
+Never switch credentials on denial. Stop and explain the missing permission
+or resource selection. Changes and purges require a separate, explicitly
+selected API token binding and individual approval. Never test access by writing.
+
 Use zones for the bound Account ID. Follow next as cursor on that same request only.
 Stop on a repeated cursor, incomplete response or lost permission. Zone IDs from
 this list require their own Account ID/Zone ID grant. Confirm the selected zone

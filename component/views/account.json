@@ -101,6 +101,14 @@
       "text": "@l10n:credentials"
     },
     {
+      "type": "text",
+      "text": "@l10n:access.token"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:access.oauth"
+    },
+    {
       "type": "row",
       "children": [
         {

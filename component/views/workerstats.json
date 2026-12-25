@@ -39,6 +39,10 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "text",
+      "text": "@l10n:access.workerstats"
+    },
+    {
       "type": "group",
       "title": "@l10n:week",
       "children": [

@@ -83,6 +83,10 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "text",
+      "text": "@l10n:access.dns"
+    },
+    {
       "type": "search",
       "id": "cursor",
       "title": "@l10n:dns.page"

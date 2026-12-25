@@ -55,6 +55,10 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "text",
+      "text": "@l10n:access.traffic"
+    },
+    {
       "type": "group",
       "title": "@l10n:week",
       "children": [

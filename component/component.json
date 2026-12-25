@@ -26,7 +26,8 @@
     {
       "id": "cloudflare",
       "name": "Cloudflare",
-      "entry": "connector/cloudflare.json"
+      "entry": "connector/cloudflare.json",
+      "description": "Choose one Account ID and a restricted API token. Where available, OAuth supports read-only zone access and optional DNS reads."
     }
   ],
   "views": [

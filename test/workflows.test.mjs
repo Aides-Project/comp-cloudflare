@@ -62,3 +62,34 @@ test('Each analytics widget preview is a single rolling day including zero error
   }
   assert.equal(sample.workerstats.errors,0)
 })
+
+test('Connection guidance is visible before binding and distinguishes OAuth reads from token changes',()=>{
+  const [connection]=m.connectors
+  const key='connector.'+connection.id+'.description'
+  assert.equal(connection.description,en[key])
+  for (const language of [en,zh]) {
+    assert.match(language[key],/OAuth/)
+    assert.match(language[key],/restricted API token|受限 API 令牌/)
+    assert.match(language['access.oauth'],/Account Settings Read/)
+    assert.match(language['access.oauth'],/Zone Read/)
+    assert.match(language['access.oauth'],/DNS Read (is optional|为可选)/)
+    assert.match(language['access.token'],/Zone Read.*DNS Read/)
+    assert.doesNotMatch(language['access.token'],/Account Settings Read/)
+    assert.match(language['access.dns'],/OAuth (is read-only|仅限读取)/)
+    assert.match(language['access.purge'],/OAuth (cannot|无法)/)
+    assert.match(language.credentials,/local credentials|本地凭据/)
+    assert.match(language.error,/Aides.*Cloudflare/)
+  }
+  for (const [id,keys] of Object.entries({
+    account:['credentials','access.token','access.oauth'], records:['access.dns'], cache:['access.purge'],
+    traffic:['access.traffic'], workerstats:['access.workerstats']
+  })) {
+    const page=JSON.parse(read(m.views.find(v=>v.id===id)))
+    const nodes=controls(page.layout)
+    const firstAction=nodes.findIndex(n=>n.type==='button')
+    for (const key of keys) {
+      const index=nodes.findIndex(n=>n.type==='text' && n.text==='@l10n:'+key)
+      assert(index>=0 && index<firstAction,id+'/'+key)
+    }
+  }
+})
