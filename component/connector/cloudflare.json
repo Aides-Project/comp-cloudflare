@@ -1117,7 +1117,13 @@
                   "type": "string"
                 },
                 "status": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "empty",
+                    "restricted",
+                    "unavailable",
+                    "rateLimited"
+                  ]
                 },
                 "retryAfter": {
                   "type": "integer"

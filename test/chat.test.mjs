@@ -63,6 +63,17 @@ test('Source attribution, missing intervals and field labels are bilingual', () 
   }
 })
 
+test('Only host-classified gaps receive localized status labels. Older rows may omit status', () => {
+  const op = connector.operations.find(op => op.id === chart.operation)
+  const item = op.output.properties.items.items
+  assert(!item.required.includes('status'))
+  assert.deepEqual(item.properties.status.enum, ['empty','restricted','unavailable','rateLimited'])
+  for (const code of item.properties.status.enum) {
+    const key = 'ui.status.' + code
+    assert(en[key] && zh[key] && en[key] !== zh[key])
+  }
+})
+
 test('Package validation blocks forged traffic cards and earlier hosts', t => {
   const cli = process.env.AIDES_COMPONENT_CLI || '.aides-tools/cli/index.mts'
   const base = mkdtempSync(join(tmpdir(), 'traffic-card-'))
