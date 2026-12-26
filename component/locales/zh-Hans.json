@@ -124,6 +124,8 @@
   "access.oauth": "若可用，OAuth 需要 Account Settings Read 和 Zone Read。DNS Read 为可选权限。其他操作需要单独的 API 令牌。",
   "access.dns": "读取记录需要 Zone Read 和 DNS Read。OAuth 仅限读取。变更需要另用具备 DNS 写入权限的 API 令牌，并逐次审批。",
   "access.purge": "OAuth 无法清除缓存。请另用仅限此域名且具备 Zone Read 和 Cache Purge 权限的 API 令牌，逐次核对请求。",
+  "traffic.empty": "Cloudflare 未返回流量数据。请核对所选域名和统计区间。",
+  "traffic.credit": "Cloudflare 分析 · 每个日期代表一个 24 小时统计段的起点。请求量缺失表示没有数据，只有明确标为 0 才表示没有请求。",
   "access.traffic": "使用具备域名和分析数据读取权限的受限 API 令牌。",
   "access.workerstats": "使用具备账户和分析数据读取权限的受限 API 令牌。",
   "ui.status.connected": "本地凭据可用",

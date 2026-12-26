@@ -25,6 +25,8 @@ Use Cloudflare in Aides to check a site's traffic, investigate errors or review 
 
 Ask “How many requests and errors did this zone have over the last seven days?” or “这个域名过去七天有多少次请求和错误？” Choose the relevant binding before reading. Use Inspect Cloudflare to check the reporting window, missing periods and source before sharing a report. The equivalent UI action is Refresh 7-day totals. For changes ask to review a single record. Avoid sharing sensitive values in Chat.
 
+In version 1.1.0, the read-only Chat chart uses the approved traffic result for the selected zone. Check the zone name, range, source, sampling and retrieval time. Each point covers 24 hours starting at the displayed UTC time. Missing counts and periods after a rate limit have no known value. Only a reported zero means no requests. If access expires, check the binding before requesting a new report. Opening **Zone traffic** needs its own authorized View binding. The card cannot change DNS or clear the cache.
+
 The two zone analytics widgets show traffic and cache hit percentage. One Worker widget shows requests and errors. Zone and certificate widgets show current status. Bind each to one resource with the corresponding read operation. Check the retrieval timestamp and status before use.
 
 ### Inspect lists and reports
@@ -45,7 +47,7 @@ Use a restricted API token. Grant zone.read plus dns.read and dns.write for DNS 
 
 ## Requirements
 
-Use Aides 0.8.0 or later with the Cloudflare host adapter, a network connection and access to a Cloudflare account. Your role, provider plan and permissions determine which results Cloudflare returns. For operations beyond zone and DNS reads, use a restricted token with the corresponding permissions. Compatible hosts may also offer read-only OAuth.
+For version 1.1.0, use Aides 0.8.3 or later with the Cloudflare host adapter, a network connection and access to a Cloudflare account. Your role, provider plan and permissions determine which results Cloudflare returns. For operations beyond zone and DNS reads, use a restricted token with the corresponding permissions. Compatible hosts may also offer read-only OAuth.
 
 ## Permissions
 
@@ -91,17 +93,19 @@ The workspace host sends API requests to `https://api.cloudflare.com`. OAuth use
 
 ## Development
 
-Use Node 24.12+ with a reviewed components checkout supporting host v1 and the 0.8.0 minimum. From a fresh clone, check out the tools revision pinned by Checks. Keep both workflows on the same reviewed public commit.
+Use Node 24.12+ with a reviewed components checkout supporting host v1 and chatSummary v1. The current public workflow pin predates chat cards. For local development set AIDES_COMPONENT_CLI to the absolute CLI path in a reviewed checkout with chat support. Update all workflow references together after those tools are published.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+: "${AIDES_COMPONENT_CLI:?Set the absolute path to the reviewed chat-capable CLI}"
+export AIDES_COMPONENT_CLI
 for command in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$command" component || exit 1
 done
-node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+for suite in test/fixtures/contracts*.json
+do
+  node "$AIDES_COMPONENT_CLI" test component "$suite" || exit 1
+done
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

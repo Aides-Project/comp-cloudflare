@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Added
+
+- Review zone traffic in Chat using the authorized Cloudflare report. See the reporting window, 24-hour request counts and gaps without rerunning the query or granting write access.
+
+### Changed
+
+- Requires Aides 0.8.3 or later. Existing account and zone permissions are unchanged.
+
 ### Improved
 
 - Explain resource-limited token access, optional read-only OAuth and separate approval for changes in English and Simplified Chinese.

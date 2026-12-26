@@ -2,7 +2,28 @@
   "presentationVersion": 4,
   "title": "@l10n:view.traffic.name",
   "accessibility": "@l10n:view.traffic.name",
-  "emptyState": "@l10n:empty",
+  "emptyState": "@l10n:traffic.empty",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "cloudflare",
+      "operation": "traffic",
+      "layout": "chart",
+      "fields": [
+        "zone",
+        "status",
+        "start",
+        "end",
+        "timezone",
+        "source",
+        "asOf",
+        "sampling",
+        "items.date",
+        "items.requests",
+        "items.status"
+      ]
+    }
+  ],
   "errorState": "@l10n:error",
   "state": {},
   "dataSources": [
@@ -265,6 +286,10 @@
     {
       "type": "text",
       "text": "@l10n:states"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:traffic.credit"
     },
     {
       "type": "chart",

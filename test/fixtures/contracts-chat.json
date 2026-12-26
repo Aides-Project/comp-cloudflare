@@ -1,0 +1,79 @@
+[
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":1}, "expect":"accept",
+    "output":{
+      "status":"ok", "source":"Cloudflare GraphQL · httpRequestsAdaptiveGroups",
+      "resource":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "zone":"stats.example", "asOf":"2026-12-22T04:00:00Z",
+      "start":"2026-12-21T04:00:00Z", "end":"2026-12-22T04:00:00Z", "timezone":"UTC",
+      "sampling":"adaptive", "requests":42,
+      "items":[
+        {"date":"2026-12-21T04:00:00Z","title":"2026-12-21T04:00:00Z","detail":"requests 42","requests":42}
+      ]
+    }
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":7}, "expect":"accept",
+    "output":{
+      "status":"partial", "source":"Cloudflare GraphQL · httpRequestsAdaptiveGroups",
+      "resource":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "zone":"stats.example", "asOf":"2026-12-22T04:00:00Z",
+      "start":"2026-12-15T04:00:00Z", "end":"2026-12-22T04:00:00Z", "timezone":"UTC",
+      "sampling":"adaptive",
+      "items":[
+        {"date":"2026-12-15T04:00:00Z","title":"2026-12-15T04:00:00Z","detail":"requests 1","requests":1},
+        {"date":"2026-12-16T04:00:00Z","title":"2026-12-16T04:00:00Z","detail":"empty","status":"empty"},
+        {"date":"2026-12-17T04:00:00Z","title":"2026-12-17T04:00:00Z","detail":"requests 0","requests":0},
+        {"date":"2026-12-18T04:00:00Z","title":"2026-12-18T04:00:00Z","detail":"unavailable","status":"unavailable"},
+        {"date":"2026-12-19T04:00:00Z","title":"2026-12-19T04:00:00Z","detail":"requests 11","requests":11},
+        {"date":"2026-12-20T04:00:00Z","title":"2026-12-20T04:00:00Z","detail":"requests 17","requests":17},
+        {"date":"2026-12-21T04:00:00Z","title":"2026-12-21T04:00:00Z","detail":"requests 42","requests":42}
+      ]
+    }
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":1}, "expect":"accept",
+    "output":{
+      "status":"empty", "source":"Cloudflare GraphQL · httpRequestsAdaptiveGroups",
+      "resource":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "zone":"stats.example", "asOf":"2026-12-22T04:00:00Z",
+      "start":"2026-12-21T04:00:00Z", "end":"2026-12-22T04:00:00Z", "timezone":"UTC",
+      "sampling":"adaptive",
+      "items":[{"date":"2026-12-21T04:00:00Z","title":"2026-12-21T04:00:00Z","detail":"empty","status":"empty"}]
+    }
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":7}, "expect":"accept",
+    "output":{
+      "status":"restricted", "source":"Cloudflare · traffic",
+      "resource":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf":"2026-12-22T04:00:00Z", "items":[]
+    }
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":7, "zone":"other.example"}, "expect":"deny"
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":1, "urls":["https://stats.example/"]}, "expect":"deny"
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":1, "type":"A", "name":"stats.example"}, "expect":"deny"
+  },
+  {
+    "connector":"cloudflare", "operation":"traffic", "caller":"agent",
+    "input":{"days":1}, "expect":"deny",
+    "output":{
+      "status":"ok", "source":"Cloudflare · traffic",
+      "resource":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "asOf":"2026-12-22T04:00:00Z",
+      "items":[{"title":"Synthetic","detail":"requests 42","requests":42,"action":"purge"}]
+    }
+  }
+]

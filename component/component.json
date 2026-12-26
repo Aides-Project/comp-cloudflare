@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "cloudflare",
   "name": "Cloudflare",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "description": "Inspect Cloudflare services and review DNS changes and URL cache purges.",
   "license": "MIT",
   "keywords": [

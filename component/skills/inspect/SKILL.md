@@ -37,6 +37,16 @@ empty, restricted, unavailable or rateLimited results explicitly. Respect
 retryAfter. Stop when disconnected or revoked. Ask for a narrower grant only
 if required. For a report, share only the user-selected summary after approval.
 
+In Chat, offer the read-only Zone traffic chart only for the current turn's
+authorized cloudflare.traffic result. Require zone.read and analytics.read
+on the selected zone. Use the returned zone name only when present. Each
+items.date starts a 24-hour interval. Report gaps from items.status and
+missing counts, including unreported intervals after an early stop. Do not
+interpolate. Never use a resource selector, raw detail, token or Widget
+snapshot to populate a card. If it expires or access changes, stop. Never
+automatically refresh it, switch accounts, modify DNS or purge cache to
+answer a traffic question.
+
 For DNS, fetch dns and follow next until the record is unambiguous. Show the
 account, zone, record ID and the exact before and after values for type, full
 lowercase name, content, TTL and proxy. An addition has no prior record. A

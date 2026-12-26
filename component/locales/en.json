@@ -124,6 +124,8 @@
   "access.oauth": "If available, OAuth requires Account Settings Read and Zone Read. DNS Read is optional. Other operations require a separate API token.",
   "access.dns": "Reading records requires Zone Read and DNS Read. OAuth is read-only. Changes require a separate API token with DNS write access and approval.",
   "access.purge": "OAuth cannot clear the cache. Use a separate API token with Zone Read and Cache Purge for this zone. Review each request.",
+  "traffic.empty": "Cloudflare returned no traffic data. Check the selected zone and reporting period.",
+  "traffic.credit": "Cloudflare Analytics · Each date marks the start of a 24-hour interval. A missing count means no data. Only an explicit 0 means zero requests.",
   "access.traffic": "Use a restricted API token with zone and analytics read access.",
   "access.workerstats": "Use a restricted API token with account and analytics read access.",
   "ui.status.connected": "Credential available",
