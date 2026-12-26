@@ -93,7 +93,7 @@ The workspace host sends API requests to `https://api.cloudflare.com`. OAuth use
 
 ## Development
 
-Use Node 24.12+ with a reviewed components checkout supporting host v1 and chatSummary v1. The current public workflow pin predates chat cards. For local development set AIDES_COMPONENT_CLI to the absolute CLI path in a reviewed checkout with chat support. Update all workflow references together after those tools are published.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 : "${AIDES_COMPONENT_CLI:?Set the absolute path to the reviewed chat-capable CLI}"
